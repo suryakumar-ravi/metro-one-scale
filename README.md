@@ -59,11 +59,28 @@ config.transformer.assetPlugins = [
 | `maxScale` | none | Keep the largest scale that is not above this. If every scale is above it, the smallest is kept. Use `3` to skip big `@4x` files. |
 | `include` | every asset | `(asset) => boolean`. Return `false` to keep all of an asset's scales. |
 
-The asset object has Metro's fields, such as `name`, `type`, `httpServerLocation`, `fileSystemLocation`, `scales` and `files`.
+The asset object has Metro's fields: `name`, `type`, `hash`, `httpServerLocation`, `fileSystemLocation`, `width`, `height`, `scales` and `files` (plus `fileHashes` when a hashing plugin ran first).
+
+Types come with the package, so an editor can check the options file:
+
+```js
+// scripts/one-scale.js
+/** @type {import('metro-one-scale').Options} */
+const options = {
+  maxScale: 3,
+  include: (asset) => asset.type !== 'gif',
+};
+
+module.exports = require('metro-one-scale').withOptions(options);
+```
 
 ## What it changes
 
 For an asset with two or more scales, the plugin returns a copy with `scales`, `files` and (when present) `fileHashes` cut down to the one chosen scale. Every other field is kept, and the asset it was given is not changed. TypeScript types are included.
+
+## Compatibility
+
+Tested with Metro 0.84 (React Native 0.86, Expo SDK 57) through Metro's own asset pipeline. The plugin only uses the asset record that Metro has passed to asset plugins for many versions, and has no dependencies. Node 18 or later.
 
 ## Limits
 
