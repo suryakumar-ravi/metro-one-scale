@@ -6,6 +6,18 @@ An image that comes in several densities (`icon.png`, `icon@2x.png`, `icon@3x.pn
 
 Fewer files means smaller app bundles and fewer assets in each over-the-air update. Images that come in one size are left alone.
 
+## Use this when
+
+- An over-the-air update or export has **too many asset files**, or is near a file-count limit, and many of them are the same icon at `@1x`, `@2x`, `@3x` and `@4x`.
+- You want a **smaller bundle or app download** and can live with every phone getting the sharpest copy of each icon.
+- Libraries you depend on ship icons at four densities and you can't change their files.
+
+## When not to use it
+
+- Large photos or backgrounds in several densities: low-density phones would download the big one. Use `maxScale`, or leave those images out with `include`.
+- Pixel art hand-tuned for each density.
+- Images outside Metro (native resources, images loaded from the network): the plugin never sees them.
+
 ## Install
 
 ```sh

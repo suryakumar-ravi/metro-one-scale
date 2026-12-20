@@ -1,15 +1,25 @@
 {
   "name": "metro-one-scale",
   "version": "0.1.0",
-  "description": "Metro asset plugin that bundles only the sharpest density of an image that comes in several (@1x to @4x).",
+  "description": "Metro asset plugin that bundles only one density of each image (keeps @3x/@4x, drops @1x/@2x copies): fewer asset files and a smaller JS bundle and over-the-air update for React Native and Expo.",
   "keywords": [
     "metro",
     "metro-plugin",
+    "asset-plugin",
+    "assetPlugins",
     "react-native",
     "expo",
+    "expo-updates",
+    "ota-update",
     "assets",
     "images",
-    "bundle-size"
+    "image-density",
+    "pixel-ratio",
+    "@2x",
+    "@3x",
+    "bundle-size",
+    "app-size",
+    "optimization"
   ],
   "license": "MIT",
   "author": "Surya",
