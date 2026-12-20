@@ -40,17 +40,39 @@ function oneScale<T extends oneScale.AssetData>(asset: T): T {
 }
 
 namespace oneScale {
-  /** The part of Metro's asset record that the plugin reads and changes. */
+  /**
+   * Metro's record for one asset, as asset plugins receive it. The plugin
+   * reads and changes only `scales`, `files` and `fileHashes`; the other
+   * fields are there for `include` and are passed through unchanged.
+   */
   export interface AssetData {
+    /** Always `true`: marks the record as an asset. */
+    __packager_asset: boolean;
+    /** Absolute path of the folder the image is in. */
+    fileSystemLocation: string;
+    /** URL path the image is served from, e.g. `/assets/images`. */
+    httpServerLocation: string;
+    /** Width in points (pixels at the first scale), for images. */
+    width?: number;
+    /** Height in points (pixels at the first scale), for images. */
+    height?: number;
     /** Densities found for the image, e.g. `[1, 2, 3]`. */
     scales: number[];
     /** One absolute file path per scale, in the same order. */
     files: string[];
     /** One hash per file, in the same order, when an earlier plugin added them. */
     fileHashes?: string[];
+    /** Hash of all of the image's files together. */
+    hash: string;
+    /** File name without the density suffix or extension, e.g. `icon`. */
+    name: string;
+    /** File extension without the dot, e.g. `png`. */
+    type: string;
+    /** Fields added by other plugins. */
     [key: string]: unknown;
   }
 
+  /** Settings for {@link withOptions}. */
   export interface Options {
     /**
      * The largest scale to keep. The plugin keeps the largest scale that is
@@ -62,7 +84,7 @@ namespace oneScale {
     include?: (asset: AssetData) => boolean;
   }
 
-  /** A Metro asset plugin. */
+  /** A Metro asset plugin: takes an asset record and returns the one to use. */
   export type AssetPlugin = <T extends AssetData>(asset: T) => T;
 
   /** Makes an asset plugin with the given options. */
