@@ -92,7 +92,7 @@ For an asset with two or more scales, the plugin returns a copy with `scales`, `
 
 ## Compatibility
 
-Tested with Metro 0.84 (React Native 0.86, Expo SDK 57) through Metro's own asset pipeline. The plugin only uses the asset record that Metro has passed to asset plugins for many versions, and has no dependencies. Node 18 or later.
+Tested with Metro 0.84 (React Native 0.86, Expo SDK 57) through Metro's own asset pipeline. The plugin only uses the asset record that Metro has passed to asset plugins for many versions, and has no dependencies. Node 20 or later.
 
 ## Limits
 

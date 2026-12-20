@@ -11,6 +11,7 @@ The API is now stable: from here on, breaking changes only come with a new major
 
 ### Breaking changes from 0.1
 
+- Needs Node 20 or later (Node 18 is past its end of life). Tested on Node 20, 22 and 24.
 - Types only: `AssetData` now requires Metro's fields. TypeScript code that calls the plugin with hand-made records must add them (or cast). Runtime behaviour is unchanged, and Metro configs need no change.
 
 ## 0.1.0 (2026-12-20)
