@@ -56,6 +56,30 @@ describe('metro-one-scale', () => {
     expect('fileHashes' in out).toBe(false);
   });
 
+  it('picks the same file as keeping the first largest scale', () => {
+    // Reference: the plugin's default must equal this simple rule on any
+    // order of scales, repeated scales, with and without hashes.
+    const reference = (a: ReturnType<typeof asset>) => {
+      if (a.scales.length < 2) return a;
+      const i = a.scales.indexOf(Math.max(...a.scales));
+      return {
+        ...a,
+        scales: [a.scales[i]],
+        files: [a.files[i]],
+        ...(a.fileHashes ? { fileHashes: [a.fileHashes[i]] } : {}),
+      };
+    };
+    const cases = [[1], [1, 2], [2, 1], [1, 2, 3, 4], [4, 3, 2, 1], [1, 3, 3], [3, 1, 3], [1.5, 1, 2], [0.75, 1]];
+    for (const scales of cases) {
+      for (const withHashes of [true, false]) {
+        const a = asset(scales, withHashes);
+        a.fileHashes = a.fileHashes?.map((h, i) => `${h}-${i}`);
+        a.files = a.files.map((f, i) => `${f}#${i}`);
+        expect(oneScale(a)).toEqual(reference(a));
+      }
+    }
+  });
+
   it('leaves a record without scales alone', () => {
     const a = { files: ['/project/data.bin'] } as unknown as Parameters<typeof oneScale>[0];
     expect(oneScale(a)).toBe(a);
