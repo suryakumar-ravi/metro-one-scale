@@ -13,6 +13,14 @@
   ],
   "license": "MIT",
   "author": "Surya",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suryakumar-ravi/metro-one-scale.git"
+  },
+  "homepage": "https://github.com/suryakumar-ravi/metro-one-scale#readme",
+  "bugs": {
+    "url": "https://github.com/suryakumar-ravi/metro-one-scale/issues"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
