@@ -1,0 +1,76 @@
+# metro-one-scale
+
+A [Metro](https://metrobundler.dev) asset plugin that bundles **one density of each image**.
+
+An image that comes in several densities (`icon.png`, `icon@2x.png`, `icon@3x.png`, `icon@4x.png`) is normally bundled at every density. With this plugin only the sharpest one is bundled, so each image ships as one file instead of up to four. React Native draws it scaled down on screens with fewer pixels.
+
+Fewer files means smaller app bundles and fewer assets in each over-the-air update. Images that come in one size are left alone.
+
+## Install
+
+```sh
+npm install --save-dev metro-one-scale
+```
+
+## Use
+
+Add it to `transformer.assetPlugins` in `metro.config.js`. Put it **after** the plugins already there, so it sees their output. If an earlier plugin added `fileHashes`, they are cut down to match; if hashes are added later, they are made from the one file left.
+
+```js
+// metro.config.js (Expo)
+const { getDefaultConfig } = require('expo/metro-config');
+
+const config = getDefaultConfig(__dirname);
+
+config.transformer.assetPlugins = [
+  ...(config.transformer.assetPlugins ?? []),
+  require.resolve('metro-one-scale'),
+];
+
+module.exports = config;
+```
+
+Plain React Native projects do the same with the config from `@react-native/metro-config`.
+
+Restart Metro with a clear cache (`npx expo start --clear` or `npx react-native start --reset-cache`) after adding it.
+
+## Options
+
+Metro loads an asset plugin from a file path, so options go in a small file of your own:
+
+```js
+// scripts/one-scale.js
+module.exports = require('metro-one-scale').withOptions({
+  maxScale: 3,
+  include: (asset) => !asset.httpServerLocation.includes('/splash'),
+});
+```
+
+```js
+// metro.config.js
+config.transformer.assetPlugins = [
+  ...(config.transformer.assetPlugins ?? []),
+  require.resolve('./scripts/one-scale.js'),
+];
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `maxScale` | none | Keep the largest scale that is not above this. If every scale is above it, the smallest is kept. Use `3` to skip big `@4x` files. |
+| `include` | every asset | `(asset) => boolean`. Return `false` to keep all of an asset's scales. |
+
+The asset object has Metro's fields, such as `name`, `type`, `httpServerLocation`, `fileSystemLocation`, `scales` and `files`.
+
+## What it changes
+
+For an asset with two or more scales, the plugin returns a copy with `scales`, `files` and (when present) `fileHashes` cut down to the one chosen scale. Every other field is kept, and the asset it was given is not changed. TypeScript types are included.
+
+## Limits
+
+- **Screens with fewer pixels download more than they need.** Every device gets the sharpest file, and the image is scaled down when it is drawn. For small icons this costs little; for large photos, use `maxScale` or `include`.
+- **Scaling down can soften fine detail.** An image drawn for one density and scaled to another is usually fine, but hand-tuned 1x pixel art may lose crispness. Leave such images out with `include`.
+- It only works on images Metro bundles with density suffixes (`@2x`, `@3x`, ...). Images loaded from the network, and native resources outside Metro, are not touched.
+
+## License
+
+MIT
