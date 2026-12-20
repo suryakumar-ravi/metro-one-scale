@@ -1,6 +1,6 @@
 {
   "name": "metro-one-scale",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Metro asset plugin that bundles only one density of each image (keeps @3x/@4x, drops @1x/@2x copies): fewer asset files and a smaller JS bundle and over-the-air update for React Native and Expo.",
   "keywords": [
     "metro",

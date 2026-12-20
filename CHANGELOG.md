@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-20)
 
 The API is now stable: from here on, breaking changes only come with a new major version.
 
