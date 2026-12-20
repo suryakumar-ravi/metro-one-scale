@@ -1,5 +1,9 @@
 # metro-one-scale
 
+[![npm](https://img.shields.io/npm/v/metro-one-scale.svg)](https://www.npmjs.com/package/metro-one-scale) [![CI](https://github.com/suryakumar-ravi/metro-one-scale/actions/workflows/ci.yml/badge.svg)](https://github.com/suryakumar-ravi/metro-one-scale/actions/workflows/ci.yml)
+
+On npm: **[metro-one-scale](https://www.npmjs.com/package/metro-one-scale)**
+
 A [Metro](https://metrobundler.dev) asset plugin that bundles **one density of each image**.
 
 An image that comes in several densities (`icon.png`, `icon@2x.png`, `icon@3x.png`, `icon@4x.png`) is normally bundled at every density. With this plugin only the sharpest one is bundled, so each image ships as one file instead of up to four. React Native draws it scaled down on screens with fewer pixels.
